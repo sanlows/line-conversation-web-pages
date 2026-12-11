@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE 對話網頁版 · 可行性原型</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <header><span class="tag">W0 · 私人測試原型</span><h1>先確認大檔能穩定處理</h1>
+    <p>分塊讀取、背景解析、保守合併。這個測試入口不會將檔案上傳。</p><a href="./workspace.html">開啟私人工作台：整理、閱讀、報告與加密版本</a></header>
+  <aside>正式版方向：Google 授權 → 本人 Drive → 整理分析 → 保存版本。此原型只驗證瀏覽器核心，尚未接入 Google Drive、雲端分析或 AI。</aside>
+  <section><h2>1. 選擇測試資料</h2>
+    <p>可使用人工產生的大檔；私人檔案只在目前瀏覽器處理，請勿傳送原文或截取檔名。</p>
+    <div class="grid"><label>基準 TXT<input id="existing" type="file" accept=".txt,text/plain"></label>
+    <label>後續匯出 TXT（合併測試選用）<input id="incoming" type="file" accept=".txt,text/plain"></label></div>
+    <details><summary>建立人工測試資料</summary><p>人工資料會下載到你的裝置。請在上方選入；檔名中的 base 與 update 是同一組資料。</p>
+      <label>規模<select id="scale"><option value="10000">一萬則（暖身）</option><option value="100000">十萬則</option><option value="1000000">一百萬則（大檔）</option></select></label>
+      <button id="generate">下載人工 base／update</button><span id="generated" role="status"></span>
+    </details>
+  </section>
+  <section><h2>2. 執行與觀察</h2>
+    <div class="actions"><button id="parse">測試解析</button><button id="merge">測試合併</button><button id="cancel" disabled>取消</button><button id="download" disabled>下載匿名測試結果</button></div>
+    <p id="status" role="status" aria-live="polite">尚未開始</p><progress id="progress" max="1" value="0"></progress>
+    <p id="heartbeat">畫面仍可操作；執行時會測量畫面主執行緒的延遲。</p>
+    <label>測試裝置說明（只留在此頁，不寫入下載結果）<input id="device-note" placeholder="例如：手機型號、系統及瀏覽器版本"></label>
+    <pre id="result">尚無結果</pre>
+  </section>
+  <section><h2>這輪驗證的邊界</h2><ul>
+    <li>合併只產生摘要，不發布故事、改寫原檔或保存聊天資料。</li>
+    <li>來源訊息須依時間排序；倒序來源會明確停止，外部排序尚未實作。</li>
+    <li>重複序列、超密分鐘、未確認成員或零重疊會標記待確認，原型不提供人工決策發布。</li>
+    <li>重新整理或關閉頁面會中斷；持久化與接續尚未實作。取消後可重新開始。</li>
+    <li>匿名下載只含計數、耗時、延遲與環境資訊，排除檔名、日期、成員、原文及裝置備註。</li>
+    <li>手機尺寸／CPU 模擬不等同真機；測試完成不代表所有手機都能處理同樣的大檔。</li>
+  </ul></section>
+</main><script type="module" src="./src/app.js"></script>
+</html>

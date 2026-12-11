@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE 對話網頁版 · 私人工作台</title><link rel="stylesheet" href="./style.css">
+<main><header><span class="tag">第一版 · 測試中</span><h1>自己的對話，留在自己的空間</h1><p>在瀏覽器整理、閱讀與分析，將加密版本保存在本人 Drive。</p><a href="./benchmark.html">大檔可行性測試</a> · <a href="./privacy.html">資料與隱私</a></header>
+<aside>Drive 實際登入與跨裝置尚待驗證。首次可先用人工 TXT 測本機流程；加密功能需要 HTTPS 或電腦 localhost。AI 與雲端運算未啟用。</aside>
+<p id="workspace-status" role="status" aria-live="polite">準備中</p><button id="stop-job" disabled>取消整理／分析</button>
+<section><h2>1. 連接本人 Google Drive</h2><details><summary>Google 應用設定（測試階段）</summary><p>填入本專案的公開 OAuth client ID 與限制來源網域的 Picker API key。這兩項是前端應用識別，請勿填入 client secret 或存取 token。</p>
+<label>OAuth client ID<input id="client-id" autocomplete="off" placeholder="…apps.googleusercontent.com"></label><label>Picker 公開 API key<input id="picker-key" autocomplete="off"></label></details>
+<div class="actions"><button id="connect">Google 授權</button><button id="disconnect" disabled>中斷連接</button><button id="revoke" disabled>撤銷 Google 授權</button></div><p id="account">尚未連接；目前為本機工作區。</p></section>
+<section><h2>2. 選擇故事與整理來源</h2><label>我的故事<select id="stories"><option value="">請建立故事</option></select></label>
+<label>新故事名稱<input id="story-title" maxlength="120" placeholder="例如：人工測試對話"></label><button id="create-story">建立故事</button>
+<div class="actions"><button id="drive-source" disabled>從本人 Drive 選 TXT</button></div>
+<details><summary>本機選檔（測試或離線使用）</summary><input id="source-file" type="file" accept=".txt,text/plain"><button id="import-source">整理這份 TXT</button></details>
+<details><summary>身分與歧義確認</summary><p>若未確認新名字，先停止並顯示名字；在這裡明確對應。保留雙方內容可能保留重複，請先核對。</p><label>名字對應 JSON<input id="aliases" value="{}"></label><label><input id="confirm-identity" type="checkbox">我已確認這份來源屬於所選故事</label><label><input id="preserve-conflicts" type="checkbox">有衝突時保留雙方全部內容，不猜測刪除</label></details><pre id="import-result">尚無整理結果</pre></section>
+<section><h2>3. 閱讀與分析</h2><div class="grid"><label>開始日期<input id="from" type="date"></label><label>結束日期<input id="to" type="date"></label></div>
+<label>精確文字搜尋<input id="query" placeholder="可留空"></label><div class="actions"><button id="read">閱讀／搜尋</button><button id="next-page" disabled>下一批</button><button id="analyze">分析所選期間</button><button id="save-report" disabled>保存固定報告</button></div>
+<p id="read-info"></p><div id="messages"></div><div id="analysis"></div>
+<label>已保存報告<select id="reports"><option value="">請選擇</option></select></label><button id="open-report">開啟固定報告</button></section>
+<section><h2>4. 保存加密版本與跨裝置讀取</h2><p>復原密語不會保存或傳送；遺失後無法替你解密。先下載並測試還原，再依需要上傳本人 Drive。</p>
+<label>復原密語（至少 12 個字元）<input id="passphrase" type="password" minlength="12" autocomplete="off"></label><label>確認密語<input id="passphrase-again" type="password" autocomplete="off"></label>
+<label>保存內容<select id="snapshot-mode"><option value="reports">固定報告（手機優先）</option><option value="full">完整來源＋故事＋報告（大檔建議電腦）</option></select></label>
+<div class="actions"><button id="export-package">下載加密資料包</button><button id="upload-snapshot" disabled>上傳目前故事至本人 Drive</button><button id="refresh-snapshots" disabled>讀取本人 Drive 版本</button></div>
+<label>Drive 版本<select id="snapshots"><option value="">尚未讀取</option></select></label><button id="restore-drive" disabled>解密並匯入所選版本</button>
+<details><summary>從下載的加密包還原</summary><input id="package-file" type="file" accept=".lcw,.bin,application/octet-stream"><button id="restore-file">解密並匯入副本</button></details><p>本機已有同故事時匯入為另一份副本，不覆蓋既有工作。雲端競爭版本會保留雙方，需另行選擇。</p></section>
+<section><h2>目前限制</h2><ul><li>時間倒序、單分鐘超過 2,000 則或內容過密會停止；尚未實作外部排序。</li><li>本機索引使用 IndexedDB。清除網站資料會刪除本機副本；請先核對加密包或雲端版本。</li><li>詞頻採瀏覽器 Intl.Segmenter，與舊版字典方法不同，結果附方法版本。</li><li>互動是相鄰換人間隔與 30 分鐘閒置規則，不代表已讀或實際回覆。</li><li>目前保留舊資料 generation，尚未提供空間回收與來源撤銷；大檔會占用額外空間。</li></ul></section></main><script type="module" src="./src/workspace.js"></script></html>

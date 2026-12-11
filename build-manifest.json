@@ -1,0 +1,28 @@
+{
+  "schema": "lcw.public-build/1",
+  "files": [
+    "index.html",
+    "workspace.html",
+    "privacy.html",
+    "style.css",
+    "src/public-config.js",
+    "src/app.js",
+    "src/parser.js",
+    "src/merge.js",
+    "src/executor.js",
+    "src/worker.js",
+    "src/synthetic.js",
+    "src/db.js",
+    "src/drive.js",
+    "src/encryption.js",
+    "src/snapshot.js",
+    "src/workspace-api.js",
+    "src/workspace-engine.js",
+    "src/workspace-worker.js",
+    "src/workspace.js",
+    "benchmark.html"
+  ],
+  "private_data_included": false,
+  "google_oauth_configured": true,
+  "site_url": "https://sanlows.github.io/line-conversation-web-pages/"
+}
