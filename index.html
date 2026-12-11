@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LINE 對話網頁版 · 私人工作台</title><link rel="stylesheet" href="./style.css">
 <main><header><span class="tag">第一版 · 測試中</span><h1>自己的對話，留在自己的空間</h1><p>在瀏覽器整理、閱讀與分析，將加密版本保存在本人 Drive。</p><a href="./benchmark.html">大檔可行性測試</a> · <a href="./privacy.html">資料與隱私</a></header>
-<aside>Drive 實際登入與跨裝置尚待驗證。首次可先用人工 TXT 測本機流程；加密功能需要 HTTPS 或電腦 localhost。AI 與雲端運算未啟用。</aside>
+<aside>目前為測試版，Google 登入限已加入的測試帳戶。桌面已驗證登入與加密 Drive 版本保存／還原；手機真機與大檔仍待驗證。AI 與雲端分析未啟用。</aside>
 <p id="workspace-status" role="status" aria-live="polite">準備中</p><button id="stop-job" disabled>取消整理／分析</button>
 <section><h2>1. 連接本人 Google Drive</h2><details><summary>Google 應用設定（測試階段）</summary><p>填入本專案的公開 OAuth client ID 與限制來源網域的 Picker API key。這兩項是前端應用識別，請勿填入 client secret 或存取 token。</p>
 <label>OAuth client ID<input id="client-id" autocomplete="off" placeholder="…apps.googleusercontent.com"></label><label>Picker 公開 API key<input id="picker-key" autocomplete="off"></label></details>

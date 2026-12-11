@@ -115,4 +115,4 @@ action('restore-drive', async () => {
   await refresh(); el('stories').value = result.story.id; await refreshReports(); clearView(); status('已解密讀取所選 Drive 版本；原有本機工作未覆寫。');
 });
 window.addEventListener('pagehide', () => { drive.disconnect(); el('passphrase').value = el('passphrase-again').value = ''; });
-await refresh(); status('本機工作區已準備好。Google 實際授權尚待設定。');
+await refresh(); status(PUBLIC_CONFIG.googleClientId ? '本機工作區已準備好。請按 Google 授權連接本人 Drive。' : '本機工作區已準備好。Google 實際授權尚待設定。');
